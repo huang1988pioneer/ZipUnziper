@@ -24,11 +24,11 @@ dotnet build
 dotnet run
 ```
 
-macOS 建置與啟動（自動選擇 Apple Silicon 或 Intel，內含 .NET 執行環境與 App 圖標）：
+macOS 建置與啟動（自動選擇 Apple Silicon 或 Intel，內含 .NET 執行環境與 App 圖標，完成後自動更新桌面的 ZipUnziper.app）：
 
 ```bash
 ./packaging/build-macos.sh
-open artifacts/ZipUnziper.app
+open "$HOME/Desktop/ZipUnziper.app"
 ```
 
 ## 專案結構

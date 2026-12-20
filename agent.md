@@ -12,4 +12,4 @@
 
 - 保留 ZipUnziper 專屬圖標。更新圖標時同步維護 SVG、視窗與執行檔使用的 ICO，以及 macOS App 使用的 ICNS。
 - 啟動 App 時只顯示主視窗，不額外開啟終端機、主控台或空白背景視窗。已有主視窗時優先切回該視窗，避免重複啟動。
-- macOS 使用 `packaging/build-macos.sh` 建置，透過 `open artifacts/ZipUnziper.app` 啟動，避免直接用 Finder 開啟命令列執行檔。
+- macOS 使用 `packaging/build-macos.sh` 建置單一執行檔並自動更新桌面的 ZipUnziper.app，透過 `open "$HOME/Desktop/ZipUnziper.app"` 啟動，避免直接用 Finder 開啟命令列執行檔。
