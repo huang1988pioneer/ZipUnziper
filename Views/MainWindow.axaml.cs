@@ -24,7 +24,7 @@ public partial class MainWindow : Window
 
     private void OnDragOver(object? sender, DragEventArgs e)
     {
-        e.DragEffects = e.Data.Contains(DataFormats.Files)
+        e.DragEffects = e.DataTransfer.Contains(DataFormat.File)
             ? DragDropEffects.Copy
             : DragDropEffects.None;
     }
@@ -32,10 +32,10 @@ public partial class MainWindow : Window
     private async void OnDrop(object? sender, DragEventArgs e)
     {
         if (Vm is null) return;
-        if (!e.Data.Contains(DataFormats.Files)) return;
+        if (!e.DataTransfer.Contains(DataFormat.File)) return;
 
-        var files = e.Data.GetFiles()?.ToList();
-        if (files is null || files.Count == 0) return;
+        var files = e.DataTransfer.TryGetFiles();
+        if (files is null || files.Length == 0) return;
 
         var paths = files
             .Select(f => f.TryGetLocalPath())
