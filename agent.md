@@ -19,3 +19,14 @@
 - 在 macOS 執行 `./packaging/build-macos.sh`，將新版打包為單一執行檔並更新桌面的 `ZipUnziper.app`。若打包失敗，保留原版並回報。
 - 打包成功後，若桌面舊版仍在執行，先等進行中的操作完成，再正常結束舊版並確認已退出。避免強制終止或重複啟動。
 - 執行 `open "$HOME/Desktop/ZipUnziper.app"` 開啟新版，確認執行路徑及主視窗，並回報更新與啟動結果。
+
+## 自動升版與發布 GitHub Releases
+
+每次完成有實際變更的任務（含文件或規則）時，無須再次詢問，依下列順序整合上述流程。使用者另有版本或發布指示時以當次指示為準。每項任務只升版一次，升版本身不觸發下一次發布。沒有變更時不升版、不發布。
+
+1. 提交前核對專案版本、遠端標籤及 GitHub 最新正式版。預設從最高正式版本遞增修訂號（例如 v1.1.0 → v1.1.1），避開已占用的版本。同步更新 `ZipUnziper.csproj` 的 `Version`、`packaging/Info.plist` 的 `CFBundleShortVersionString`，兩者均不含 v，並遞增 `CFBundleVersion`。
+2. 將版本變更和本次修改一起檢查、建置、測試、提交及推送。依上節更新並開啟桌面 App。確認打包來源與發布提交一致，不夾帶未提交的修改。
+3. 使用 `ditto -c -k --norsrc --keepParent` 將桌面 App 封裝成 `ZipUnziper-vX.Y.Z-macos-arm64.zip`（Intel 使用 x64），並產生 `SHA256SUMS.txt`。解壓檢查版本、架構、簽章完整性及校驗碼。
+4. 在 `huang1988pioneer/ZipUnziper` 以已推送的完整提交雜湊為目標，使用 `gh release create vX.Y.Z --target <SHA> --latest`，附上 ZIP、校驗碼和繁體中文更新說明，包含適用平台與實際簽章、公證狀態。發布為正式版，不使用草稿或預發布。
+5. 查驗遠端標籤指向本次提交、GitHub 最新正式版為本次版本、兩個附件上傳完成且摘要相符。回報版本、提交、發布頁與下載連結。
+6. 任一步驟失敗先修復並從失敗處續做。重試沿用本次版本，先核對既有標籤及 Release，禁止覆寫其他提交的標籤。若仍無法完成，回報已完成的步驟與阻礙。
