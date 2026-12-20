@@ -32,265 +32,248 @@
         <KeyBinding Gesture="Back" Command="{Binding GoUpCommand}"/>
     </Window.KeyBindings>
 
-    <DockPanel>
-        <!-- Menu -->
-        <Menu DockPanel.Dock="Top">
-            <MenuItem Header="檔案(_F)">
-                <MenuItem Header="開啟壓縮檔…(_O)" Command="{Binding OpenArchiveCommand}" InputGesture="Meta+O"/>
-                <MenuItem Header="關閉" Command="{Binding CloseArchiveCommand}" InputGesture="Meta+W"/>
-                <Separator/>
-                <MenuItem Header="壓縮檔案…(_C)" Command="{Binding CompressFilesCommand}" InputGesture="Meta+N"/>
-                <MenuItem Header="壓縮資料夾…" Command="{Binding CompressFolderCommand}"/>
-                <Separator/>
-                <MenuItem Header="解壓全部…(_E)" Command="{Binding ExtractAllCommand}" InputGesture="Meta+E"/>
-                <MenuItem Header="解壓選取…(_S)" Command="{Binding ExtractSelectedCommand}"/>
-                <Separator/>
-                <MenuItem Header="重新整理" Command="{Binding RefreshCommand}" InputGesture="F5"/>
-            </MenuItem>
-            <MenuItem Header="檢視(_V)">
-                <MenuItem Header="上一層" Command="{Binding GoUpCommand}" InputGesture="Back"/>
-                <MenuItem Header="根目錄" Command="{Binding GoHomeCommand}"/>
-            </MenuItem>
-            <MenuItem Header="說明(_H)">
-                <MenuItem Header="關於 ZipUnziper"
-                          Click="OnAboutClick"/>
-            </MenuItem>
-        </Menu>
+    <Window.Resources>
+        <ResourceDictionary>
+            <ResourceDictionary.ThemeDictionaries>
+                <ResourceDictionary x:Key="Light">
+                    <SolidColorBrush x:Key="Surface" Color="White"/>
+                    <SolidColorBrush x:Key="Workspace" Color="#F4F7F8"/>
+                    <SolidColorBrush x:Key="Line" Color="#DCE4E7"/>
+                    <SolidColorBrush x:Key="Mint" Color="#E2F6F0"/>
+                    <SolidColorBrush x:Key="Teal" Color="#087667"/>
+                    <SolidColorBrush x:Key="Dash" Color="#90C9BD"/>
+                </ResourceDictionary>
+                <ResourceDictionary x:Key="Dark">
+                    <SolidColorBrush x:Key="Surface" Color="#202B30"/>
+                    <SolidColorBrush x:Key="Workspace" Color="#151D21"/>
+                    <SolidColorBrush x:Key="Line" Color="#39494F"/>
+                    <SolidColorBrush x:Key="Mint" Color="#193F3B"/>
+                    <SolidColorBrush x:Key="Teal" Color="#79E2C5"/>
+                    <SolidColorBrush x:Key="Dash" Color="#477E75"/>
+                </ResourceDictionary>
+            </ResourceDictionary.ThemeDictionaries>
+        </ResourceDictionary>
+    </Window.Resources>
+    <Window.Styles>
+        <Style Selector="Button">
+            <Setter Property="CornerRadius" Value="8"/>
+            <Setter Property="Padding" Value="12,8"/>
+            <Setter Property="HorizontalContentAlignment" Value="Center"/>
+        </Style>
+        <Style Selector="Button.primary">
+            <Setter Property="Background" Value="#087667"/>
+            <Setter Property="Foreground" Value="White"/>
+        </Style>
+        <Style Selector="Button.primary:pointerover /template/ ContentPresenter">
+            <Setter Property="Background" Value="#065E54"/>
+            <Setter Property="TextElement.Foreground" Value="White"/>
+        </Style>
+        <Style Selector="Button.create">
+            <Setter Property="HorizontalAlignment" Value="Stretch"/>
+            <Setter Property="HorizontalContentAlignment" Value="Stretch"/>
+            <Setter Property="Background" Value="{DynamicResource Surface}"/>
+            <Setter Property="BorderBrush" Value="{DynamicResource Line}"/>
+            <Setter Property="CornerRadius" Value="14"/>
+            <Setter Property="Padding" Value="20,16"/>
+        </Style>
+        <Style Selector="Button.create:pointerover /template/ ContentPresenter">
+            <Setter Property="Background" Value="{DynamicResource Mint}"/>
+            <Setter Property="BorderBrush" Value="{DynamicResource Dash}"/>
+        </Style>
+        <Style Selector="TextBlock.hint">
+            <Setter Property="Opacity" Value="0.7"/>
+        </Style>
+        <Style Selector="Path.art">
+            <Setter Property="Stroke" Value="{DynamicResource Teal}"/>
+            <Setter Property="StrokeThickness" Value="1.8"/>
+            <Setter Property="StrokeJoin" Value="Round"/>
+            <Setter Property="StrokeLineCap" Value="Round"/>
+        </Style>
+    </Window.Styles>
 
-        <!-- Status bar -->
-        <Border DockPanel.Dock="Bottom"
-                BorderBrush="{DynamicResource SystemControlForegroundBaseMediumLowBrush}"
-                BorderThickness="0,1,0,0"
-                Padding="10,6"
-                Background="{DynamicResource SystemControlBackgroundChromeMediumLowBrush}">
-            <Grid ColumnDefinitions="*,Auto,180">
-                <TextBlock Grid.Column="0"
-                           Text="{Binding StatusText}"
-                           VerticalAlignment="Center"
-                           TextTrimming="CharacterEllipsis"
-                           Opacity="0.9"/>
-                <TextBlock Grid.Column="1"
-                           Text="{Binding SelectionStatus}"
-                           VerticalAlignment="Center"
-                           Margin="16,0"
-                           Opacity="0.75"/>
-                <ProgressBar Grid.Column="2"
-                             Minimum="0"
-                             Maximum="100"
-                             Value="{Binding ProgressValue}"
-                             IsVisible="{Binding IsProgressVisible}"
-                             Height="8"
-                             VerticalAlignment="Center"/>
-            </Grid>
-        </Border>
-
-        <!-- Toolbar -->
-        <Border DockPanel.Dock="Top"
-                BorderBrush="{DynamicResource SystemControlForegroundBaseMediumLowBrush}"
-                BorderThickness="0,0,0,1"
-                Padding="8,6"
-                Background="{DynamicResource SystemControlBackgroundAltHighBrush}">
-            <StackPanel Orientation="Horizontal" Spacing="6">
-                <Button Command="{Binding OpenArchiveCommand}"
-                        ToolTip.Tip="開啟 ZIP (⌘O)"
-                        Padding="12,8"
-                        MinWidth="88">
-                    <StackPanel Orientation="Horizontal" Spacing="6">
-                        <TextBlock Text="📂" FontSize="14"/>
-                        <TextBlock Text="開啟" VerticalAlignment="Center"/>
-                    </StackPanel>
-                </Button>
-
-                <Button Command="{Binding ExtractAllCommand}"
-                        ToolTip.Tip="解壓全部 (⌘E)"
-                        Padding="12,8"
-                        MinWidth="88"
-                        Classes="accent">
-                    <StackPanel Orientation="Horizontal" Spacing="6">
-                        <TextBlock Text="📤" FontSize="14"/>
-                        <TextBlock Text="解壓" VerticalAlignment="Center"/>
-                    </StackPanel>
-                </Button>
-
-                <Button Command="{Binding ExtractSelectedCommand}"
-                        ToolTip.Tip="解壓選取項目"
-                        Padding="12,8"
-                        MinWidth="100">
-                    <StackPanel Orientation="Horizontal" Spacing="6">
-                        <TextBlock Text="📋" FontSize="14"/>
-                        <TextBlock Text="解壓選取" VerticalAlignment="Center"/>
-                    </StackPanel>
-                </Button>
-
-                <Separator Width="1" Margin="6,4" Background="{DynamicResource SystemControlForegroundBaseMediumLowBrush}"/>
-
-                <Button Command="{Binding CompressFilesCommand}"
-                        ToolTip.Tip="壓縮檔案 (⌘N)"
-                        Padding="12,8"
-                        MinWidth="88">
-                    <StackPanel Orientation="Horizontal" Spacing="6">
-                        <TextBlock Text="📥" FontSize="14"/>
-                        <TextBlock Text="壓縮" VerticalAlignment="Center"/>
-                    </StackPanel>
-                </Button>
-
-                <Button Command="{Binding CompressFolderCommand}"
-                        ToolTip.Tip="壓縮資料夾"
-                        Padding="12,8"
-                        MinWidth="110">
-                    <StackPanel Orientation="Horizontal" Spacing="6">
-                        <TextBlock Text="🗂" FontSize="14"/>
-                        <TextBlock Text="壓縮資料夾" VerticalAlignment="Center"/>
-                    </StackPanel>
-                </Button>
-
-                <Separator Width="1" Margin="6,4" Background="{DynamicResource SystemControlForegroundBaseMediumLowBrush}"/>
-
-                <Button Command="{Binding GoUpCommand}"
-                        ToolTip.Tip="上一層 (⌫)"
-                        Padding="12,8"
-                        MinWidth="88">
-                    <StackPanel Orientation="Horizontal" Spacing="6">
-                        <TextBlock Text="⬆" FontSize="14"/>
-                        <TextBlock Text="上一層" VerticalAlignment="Center"/>
-                    </StackPanel>
-                </Button>
-
-                <Button Command="{Binding RefreshCommand}"
-                        ToolTip.Tip="重新整理 (F5)"
-                        Padding="12,8"
-                        MinWidth="88">
-                    <StackPanel Orientation="Horizontal" Spacing="6">
-                        <TextBlock Text="🔄" FontSize="14"/>
-                        <TextBlock Text="重新整理" VerticalAlignment="Center"/>
-                    </StackPanel>
-                </Button>
-
-                <Button Command="{Binding CancelOperationCommand}"
-                        ToolTip.Tip="取消進行中的操作"
-                        Padding="12,8"
-                        MinWidth="72"
-                        IsVisible="{Binding IsBusy}">
-                    <StackPanel Orientation="Horizontal" Spacing="6">
-                        <TextBlock Text="⏹" FontSize="14"/>
-                        <TextBlock Text="取消" VerticalAlignment="Center"/>
-                    </StackPanel>
-                </Button>
-            </StackPanel>
-        </Border>
-
-        <!-- Path / search bar -->
-        <Border DockPanel.Dock="Top"
-                Padding="10,8"
-                BorderBrush="{DynamicResource SystemControlForegroundBaseMediumLowBrush}"
-                BorderThickness="0,0,0,1">
-            <Grid ColumnDefinitions="Auto,*,12,220">
-                <TextBlock Grid.Column="0"
-                           Text="路徑"
-                           VerticalAlignment="Center"
-                           Margin="0,0,8,0"
-                           Opacity="0.7"/>
-                <TextBox Grid.Column="1"
-                         Text="{Binding PathBarText}"
-                         IsReadOnly="True"
-                         Watermark="尚未開啟壓縮檔 — 可拖放 ZIP 到此視窗"/>
-                <TextBox Grid.Column="3"
-                         Text="{Binding SearchText}"
-                         Watermark="搜尋檔名…"
-                         VerticalContentAlignment="Center"/>
-            </Grid>
-        </Border>
-
-        <!-- Main content -->
-        <Grid Margin="0">
-            <!-- Empty state -->
-            <Border IsVisible="{Binding !HasArchive}"
-                    Background="Transparent">
-                <StackPanel HorizontalAlignment="Center"
-                            VerticalAlignment="Center"
-                            Spacing="12"
-                            MaxWidth="420">
-                    <TextBlock Text="📦"
-                               FontSize="56"
-                               HorizontalAlignment="Center"/>
-                    <TextBlock Text="ZipUnziper"
-                               FontSize="28"
-                               FontWeight="SemiBold"
-                               HorizontalAlignment="Center"/>
-                    <TextBlock Text="預覽、壓縮與解壓縮 ZIP 檔案"
-                               Opacity="0.7"
-                               HorizontalAlignment="Center"
-                               FontSize="15"/>
-                    <TextBlock Text="拖放 ZIP 到此視窗即可預覽內容&#x0a;拖放一般檔案/資料夾可建立壓縮檔"
-                               Opacity="0.55"
-                               TextAlignment="Center"
-                               HorizontalAlignment="Center"
-                               Margin="0,8,0,4"/>
-                    <StackPanel Orientation="Horizontal"
-                                HorizontalAlignment="Center"
-                                Spacing="10"
-                                Margin="0,12,0,0">
-                        <Button Content="開啟壓縮檔…"
-                                Command="{Binding OpenArchiveCommand}"
-                                Padding="16,10"
-                                Classes="accent"/>
-                        <Button Content="壓縮檔案…"
-                                Command="{Binding CompressFilesCommand}"
-                                Padding="16,10"/>
-                    </StackPanel>
+    <DockPanel Background="{DynamicResource Workspace}">
+        <Border DockPanel.Dock="Top" Background="{DynamicResource Surface}"
+                BorderBrush="{DynamicResource Line}" BorderThickness="0,0,0,1" Padding="22,12">
+            <Grid>
+                <StackPanel Orientation="Horizontal" Spacing="10">
+                    <Border Background="#087667" CornerRadius="9" Width="34" Height="34">
+                        <Path Classes="art" Stroke="White" Data="M7,12 L17,7 27,12 27,23 17,28 7,23 Z M7,12 L17,17 27,12 M17,17 V28 M12,10 L22,15 V19"/>
+                    </Border>
+                    <TextBlock Text="ZipUnziper" FontWeight="Bold" FontSize="19" VerticalAlignment="Center"/>
                 </StackPanel>
-            </Border>
+                <Menu HorizontalAlignment="Right" VerticalAlignment="Center" Background="Transparent">
+                    <MenuItem Header="檔案(_F)">
+                        <MenuItem Header="開啟壓縮檔…(_O)" Command="{Binding OpenArchiveCommand}" InputGesture="Meta+O"/>
+                        <MenuItem Header="關閉" Command="{Binding CloseArchiveCommand}" InputGesture="Meta+W"/>
+                        <Separator/>
+                        <MenuItem Header="壓縮檔案…(_C)" Command="{Binding CompressFilesCommand}" InputGesture="Meta+N"/>
+                        <MenuItem Header="壓縮資料夾…" Command="{Binding CompressFolderCommand}"/>
+                        <Separator/>
+                        <MenuItem Header="解壓全部…(_E)" Command="{Binding ExtractAllCommand}" InputGesture="Meta+E"/>
+                        <MenuItem Header="解壓選取…(_S)" Command="{Binding ExtractSelectedCommand}"/>
+                        <Separator/>
+                        <MenuItem Header="重新整理" Command="{Binding RefreshCommand}" InputGesture="F5"/>
+                    </MenuItem>
+                    <MenuItem Header="檢視(_V)">
+                        <MenuItem Header="上一層" Command="{Binding GoUpCommand}" InputGesture="Back"/>
+                        <MenuItem Header="根目錄" Command="{Binding GoHomeCommand}"/>
+                    </MenuItem>
+                    <MenuItem Header="說明(_H)">
+                        <MenuItem Header="關於 ZipUnziper"
+                                  Click="OnAboutClick"/>
+                    </MenuItem>
+                </Menu>
 
-            <!-- File list columns -->
-            <DataGrid x:Name="EntriesGrid"
-                      IsVisible="{Binding HasArchive}"
-                      ItemsSource="{Binding VisibleEntries}"
-                      SelectedItem="{Binding SelectedEntry}"
-                      AutoGenerateColumns="False"
-                      IsReadOnly="True"
-                      CanUserResizeColumns="True"
-                      CanUserSortColumns="True"
-                      CanUserReorderColumns="True"
-                      GridLinesVisibility="Horizontal"
-                      HeadersVisibility="Column"
-                      SelectionMode="Extended"
-                      BorderThickness="0"
-                      DoubleTapped="OnEntriesDoubleTapped"
-                      SelectionChanged="OnEntriesSelectionChanged">
-                <DataGrid.Columns>
-                    <DataGridTextColumn Header=""
-                                        Binding="{Binding IconGlyph}"
-                                        Width="40"
-                                        CanUserResize="False"
-                                        CanUserSort="False"/>
-                    <DataGridTextColumn Header="名稱"
-                                        Binding="{Binding Name}"
-                                        Width="2*"
-                                        MinWidth="160"/>
-                    <DataGridTextColumn Header="類型"
-                                        Binding="{Binding TypeDisplay}"
-                                        Width="100"/>
-                    <DataGridTextColumn Header="大小"
-                                        Binding="{Binding SizeDisplay}"
-                                        Width="100"/>
-                    <DataGridTextColumn Header="壓縮後"
-                                        Binding="{Binding PackedDisplay}"
-                                        Width="100"/>
-                    <DataGridTextColumn Header="壓縮率"
-                                        Binding="{Binding RatioDisplay}"
-                                        Width="80"/>
-                    <DataGridTextColumn Header="修改日期"
-                                        Binding="{Binding ModifiedDisplay}"
-                                        Width="140"/>
-                    <DataGridTextColumn Header="CRC32"
-                                        Binding="{Binding CrcDisplay}"
-                                        Width="90"/>
-                    <DataGridTextColumn Header="路徑"
-                                        Binding="{Binding FullPath}"
-                                        Width="*"
-                                        MinWidth="120"/>
-                </DataGrid.Columns>
-            </DataGrid>
+            </Grid>
+        </Border>
+
+        <Grid DockPanel.Dock="Bottom" ColumnDefinitions="*,Auto,Auto,Auto" Margin="22,8,22,12">
+            <TextBlock Classes="hint" Text="{Binding StatusText}" TextTrimming="CharacterEllipsis"
+                       ToolTip.Tip="{Binding StatusText}" VerticalAlignment="Center" FontSize="13"/>
+            <TextBlock Grid.Column="1" Text="{Binding SelectionStatus}" VerticalAlignment="Center"/>
+            <ProgressBar Grid.Column="2" Value="{Binding ProgressValue}" IsVisible="{Binding IsProgressVisible}"
+                         Width="150" Height="6" Margin="12,0" Foreground="{DynamicResource Teal}" VerticalAlignment="Center"/>
+            <Button Grid.Column="3" Content="取消" IsVisible="{Binding IsBusy}" Command="{Binding CancelOperationCommand}"/>
+        </Grid>
+
+        <Grid>
+            <Grid IsVisible="{Binding !HasArchive}" RowDefinitions="*,Auto" MaxWidth="840" Margin="32,24,32,8">
+                <Rectangle Fill="{DynamicResource Surface}" RadiusX="20" RadiusY="20"
+                           Stroke="{DynamicResource Dash}" StrokeThickness="2" StrokeDashArray="4,4"/>
+                <Grid RowDefinitions="*,Auto" VerticalAlignment="Center" MaxHeight="342" Margin="12,16,12,20">
+                    <!-- Folder, paper and zipper -->
+                    <Viewbox MaxHeight="164" Margin="0,0,0,10">
+                        <Canvas Width="240" Height="160">
+                            <Ellipse Width="160" Height="144" Canvas.Left="40" Canvas.Top="6" Fill="{DynamicResource Mint}"/>
+                            <Ellipse Width="140" Height="12" Canvas.Left="50" Canvas.Top="142" Fill="#22005E53"/>
+                            <Path Classes="art" Fill="#138677" StrokeThickness="0" Data="M55,130 L49,53 Q48,42 59,42 H93 L107,55 H177 Q188,55 187,66 L181,130Z"/>
+                            <Path Classes="art" Fill="#FFF" Stroke="#9ACAC0" Data="M76,91 L88,18 162,30 151,103Z"/>
+                            <Path Classes="art" Stroke="#B4D6D1" StrokeThickness="5" Data="M100,36 L141,43 M98,49 L126,54"/>
+                            <Path Classes="art" Fill="#FFC76B" StrokeThickness="0" Data="M71,86 L64,60 105,49 114,84 Z"/>
+                            <Path Classes="art" StrokeThickness="0" Data="M46,80 Q44,69 56,69 H184 Q196,69 194,80 L183,135 Q182,144 171,144 H69 Q58,144 57,135Z">
+                                <Path.Fill>
+                                    <LinearGradientBrush StartPoint="0%,0%" EndPoint="100%,100%">
+                                        <GradientStop Color="#55D9BE" Offset="0"/>
+                                        <GradientStop Color="#0DA38F" Offset="1"/>
+                                    </LinearGradientBrush>
+                                </Path.Fill>
+                            </Path>
+                            <Path Classes="art" Stroke="#096E62" StrokeThickness="5" StrokeLineCap="Square" Data="M115,72 H120 M120,78 H125 M115,84 H120 M120,90 H125 M115,96 H120"/>
+                            <Path Classes="art" Stroke="White" StrokeThickness="5" Data="M115,102 H125 L128,119 Q120,123 112,119 Z"/>
+                            <Path Classes="art" Stroke="#35BAA2" StrokeThickness="3" Data="M32,40 V54 M25,47 H39 M205,111 V121 M200,116 H210"/>
+                            <Path Classes="art" Fill="#FFB748" StrokeThickness="0" Data="M195,14 Q196,28 208,29 Q196,31 195,44 Q193,31 182,29 Q193,28 195,14"/>
+                        </Canvas>
+                    </Viewbox>
+                    <StackPanel Grid.Row="1" HorizontalAlignment="Center" Spacing="8">
+                        <TextBlock Text="將檔案拖到這裡" FontWeight="SemiBold" FontSize="26" HorizontalAlignment="Center"/>
+                        <TextBlock Classes="hint" Text="拖入 ZIP 即可預覽與解壓縮，拖入其他檔案或資料夾即可建立 ZIP"/>
+                        <Button Classes="primary" HorizontalAlignment="Center" Margin="0,12,0,0" Padding="24,11"
+                                Command="{Binding OpenArchiveCommand}">
+                            <StackPanel Orientation="Horizontal" Spacing="9">
+                                <Path Classes="art" Width="21" Height="20" Stroke="White" Data="M2,16 V4 H8 L10,6 H18 V9 M2,17 L5,9 H20 L17,17 Z"/>
+                                <TextBlock Text="開啟壓縮檔" FontWeight="SemiBold"/>
+                            </StackPanel>
+                        </Button>
+                    </StackPanel>
+                </Grid>
+                <Grid Grid.Row="1" ColumnDefinitions="*,16,*" Margin="0,16,0,0">
+                    <Button Grid.Column="0" Classes="create" Command="{Binding CompressFilesCommand}">
+                        <Grid ColumnDefinitions="Auto,*,Auto">
+                            <Border Background="{DynamicResource Mint}" CornerRadius="12" Padding="11">
+                                <Path Classes="art" Width="24" Height="24" Data="M6,2 H15 L21,8 V22 H6 Z M15,2 V8 H21 M10,13 H17 M10,17 H15"/>
+                            </Border>
+                            <StackPanel Grid.Column="1" VerticalAlignment="Center" Margin="14,0" Spacing="4">
+                                <TextBlock Text="壓縮檔案" FontWeight="SemiBold" FontSize="16"/>
+                                <TextBlock Classes="hint" Text="選取一或多個檔案建立 ZIP" FontSize="13"/>
+                            </StackPanel>
+                            <Path Classes="art" Grid.Column="2" Width="18" Height="18" VerticalAlignment="Center" Data="M2,9 H16 M10,3 L16,9 10,15"/>
+                        </Grid>
+                    </Button>
+                    <Button Grid.Column="2" Classes="create" Command="{Binding CompressFolderCommand}">
+                        <Grid ColumnDefinitions="Auto,*,Auto">
+                            <Border Background="{DynamicResource Mint}" CornerRadius="12" Padding="11">
+                                <Path Classes="art" Width="24" Height="24" Data="M2,5 H10 L13,8 H22 V20 H2 Z M2,11 H22"/>
+                            </Border>
+                            <StackPanel Grid.Column="1" VerticalAlignment="Center" Margin="14,0" Spacing="4">
+                                <TextBlock Text="壓縮資料夾" FontWeight="SemiBold" FontSize="16"/>
+                                <TextBlock Classes="hint" Text="保留資料夾結構與內容" FontSize="13"/>
+                            </StackPanel>
+                            <Path Classes="art" Grid.Column="2" Width="18" Height="18" VerticalAlignment="Center" Data="M2,9 H16 M10,3 L16,9 10,15"/>
+                        </Grid>
+                    </Button>
+                </Grid>
+            </Grid>
+
+            <Grid IsVisible="{Binding HasArchive}" RowDefinitions="Auto,Auto,*" Margin="18,14,18,0">
+                <Grid ColumnDefinitions="*,Auto" Margin="0,0,0,12">
+                    <TextBlock Text="{Binding ArchiveName}" FontSize="21" FontWeight="SemiBold"
+                               VerticalAlignment="Center" TextTrimming="CharacterEllipsis" Margin="0,0,12,0"/>
+                    <StackPanel Grid.Column="1" Orientation="Horizontal" Spacing="6">
+                        <Button Content="開啟" Command="{Binding OpenArchiveCommand}"/>
+                        <Button Content="壓縮檔案" Command="{Binding CompressFilesCommand}"/>
+                        <Button Content="壓縮資料夾" Command="{Binding CompressFolderCommand}"/>
+                        <Button Content="解壓選取" Command="{Binding ExtractSelectedCommand}"/>
+                        <Button Classes="primary" Content="解壓全部" Command="{Binding ExtractAllCommand}"/>
+                        <Button Content="關閉" Command="{Binding CloseArchiveCommand}"/>
+                    </StackPanel>
+                </Grid>
+                <Grid Grid.Row="1" ColumnDefinitions="Auto,Auto,*,Auto,220" Margin="0,0,0,12">
+                    <Button Content="根目錄" Command="{Binding GoHomeCommand}"/>
+                    <Button Grid.Column="1" Content="上一層" Command="{Binding GoUpCommand}" Margin="6,0"/>
+                    <TextBox Grid.Column="2" Text="{Binding PathBarText, Mode=OneWay}" IsReadOnly="True" CornerRadius="8"/>
+                    <Button Grid.Column="3" Content="重新整理" Command="{Binding RefreshCommand}" Margin="6,0,12,0"/>
+                    <TextBox Grid.Column="4" Text="{Binding SearchText}" Watermark="搜尋檔名…" CornerRadius="8"/>
+                </Grid>
+                <DataGrid x:Name="EntriesGrid"
+                          Grid.Row="2" RowHeight="40" ColumnHeaderHeight="36"
+                          ItemsSource="{Binding VisibleEntries}"
+                          SelectedItem="{Binding SelectedEntry}"
+                          AutoGenerateColumns="False"
+                          IsReadOnly="True"
+                          CanUserResizeColumns="True"
+                          CanUserSortColumns="True"
+                          CanUserReorderColumns="True"
+                          GridLinesVisibility="None"
+                          HeadersVisibility="Column"
+                          SelectionMode="Extended"
+                          BorderThickness="0"
+                          DoubleTapped="OnEntriesDoubleTapped"
+                          SelectionChanged="OnEntriesSelectionChanged">
+                    <DataGrid.Columns>
+                        <DataGridTextColumn Header=""
+                                            Binding="{Binding IconGlyph}"
+                                            Width="40"
+                                            CanUserResize="False"
+                                            CanUserSort="False"/>
+                        <DataGridTextColumn Header="名稱"
+                                            Binding="{Binding Name}"
+                                            Width="2*"
+                                            MinWidth="160"/>
+                        <DataGridTextColumn Header="類型"
+                                            Binding="{Binding TypeDisplay}"
+                                            Width="100" MinWidth="84"/>
+                        <DataGridTextColumn Header="大小"
+                                            Binding="{Binding SizeDisplay}"
+                                            Width="100" MinWidth="84"/>
+                        <DataGridTextColumn Header="壓縮後"
+                                            Binding="{Binding PackedDisplay}"
+                                            Width="100" MinWidth="84"/>
+                        <DataGridTextColumn Header="壓縮率"
+                                            Binding="{Binding RatioDisplay}"
+                                            Width="80" MinWidth="76"/>
+                        <DataGridTextColumn Header="修改日期"
+                                            Binding="{Binding ModifiedDisplay}"
+                                            Width="140" MinWidth="140"/>
+                        <DataGridTextColumn Header="CRC32"
+                                            Binding="{Binding CrcDisplay}"
+                                            Width="90" MinWidth="90"/>
+                        <DataGridTextColumn Header="路徑"
+                                            Binding="{Binding FullPath}"
+                                            Width="*"
+                                            MinWidth="120"/>
+                    </DataGrid.Columns>
+                </DataGrid>
+            </Grid>
         </Grid>
     </DockPanel>
 </Window>

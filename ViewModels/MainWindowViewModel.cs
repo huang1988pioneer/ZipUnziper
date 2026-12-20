@@ -45,7 +45,7 @@ public partial class MainWindowViewModel : ViewModelBase
     private string _pathBarText = "";
 
     [ObservableProperty]
-    private string _statusText = "就緒 — 開啟 ZIP 以預覽內容，或開始壓縮檔案";
+    private string _statusText = "就緒";
 
     [ObservableProperty]
     private string _selectionStatus = "";
