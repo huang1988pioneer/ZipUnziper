@@ -24,13 +24,12 @@ dotnet build
 dotnet run
 ```
 
-Release：
+macOS 建置與啟動（自動選擇 Apple Silicon 或 Intel，內含 .NET 執行環境與 App 圖標）：
 
 ```bash
-dotnet publish -c Release -r osx-arm64 --self-contained false
+./packaging/build-macos.sh
+open artifacts/ZipUnziper.app
 ```
-
-（Intel Mac 使用 `-r osx-x64`）
 
 ## 專案結構
 

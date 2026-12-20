@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 1024 1024">
+  <defs>
+    <linearGradient id="bg" x2=".35" y2="1">
+      <stop stop-color="#26c4a1"/><stop offset="1" stop-color="#006052"/>
+    </linearGradient>
+    <linearGradient id="side" x2="0" y2="1">
+      <stop stop-color="#c3fff3"/><stop offset="1" stop-color="#65dfc4"/>
+    </linearGradient>
+  </defs>
+  <rect x="100" y="114" width="824" height="824" rx="188" fill="#002d28" opacity=".18"/>
+  <rect x="100" y="100" width="824" height="824" rx="188" fill="url(#bg)"/>
+  <path fill="#fff" d="M512 214 788 351 512 488 236 351Z"/>
+  <path fill="#eafffa" d="M236 382 498 512V818L250 695Q236 688 236 672Z"/>
+  <path fill="url(#side)" d="M526 512 788 382V672Q788 688 774 695L526 818Z"/>
+  <path fill="#ffca62" d="M335 302 416 262 690 399 610 439Z"/>
+  <path fill="#f7ab35" d="M610 470 690 431V563L650 558 610 602Z"/>
+  <g transform="matrix(1 .496 0 1 367 447)" fill="#087767">
+    <path d="M-32 0H0V22H-32ZM0 22H32V44H0ZM-32 44H0V66H-32ZM0 66H32V88H0ZM-32 88H0V110H-32Z"/>
+    <path fill-rule="evenodd" d="M-31 118H31L45 200Q0 217 -45 200ZM-12 145H12L17 181H-17Z"/>
+  </g>
+</svg>

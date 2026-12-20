@@ -7,6 +7,7 @@
     <ApplicationManifest>app.manifest</ApplicationManifest>
     <AvaloniaUseCompiledBindingsByDefault>true</AvaloniaUseCompiledBindingsByDefault>
     <ApplicationTitle>ZipUnziper</ApplicationTitle>
+    <ApplicationIcon>Assets/ZipUnziper.ico</ApplicationIcon>
     <RootNamespace>ZipUnziper</RootNamespace>
     <AssemblyName>ZipUnziper</AssemblyName>
     <!-- macOS friendly -->
